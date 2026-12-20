@@ -22,24 +22,19 @@ Examples
 
 What I learned:
 
-    - "n ** 0.5" always returns a float (25 ** 0.5 -> 5.0), so checking
+     - "n ** 0.5" always returns a float (25 ** 0.5 -> 5.0), so checking
       isinstance(..., int) never works.
-    - In Python, the square root of a negative number with "** 0.5" returns
-      a complex number, so negatives must be handled first.
-    - How to use math.isqrt() to get the exact integer square root.
-    - "math" is a module from the standard library: no installation needed.
-    - A comparison already returns a boolean, so "return a == b" replaces
-      an if/else that returns True or False.
+    - int() cuts off the decimal part (int(5.09) -> 5): squaring it again
+      and comparing to n tells if the root was exact.
+    - In Python, "(-1) ** 0.5" returns a complex number and int() cannot
+      convert it, so negatives must be excluded first with "n >= 0 and".
+    - "and" stops at the first False value (short-circuit), so the root
+      is never computed for negative numbers.
+    - A comparison already returns a boolean, so it can be returned directly
+      without an if/else.
 
 Source: https://www.codewars.com/kata/54c27a33fb7da0db0100040e/python
 
 """
-
-import math
-
-
 def is_square(n):
-    if n < 0:
-        return False
-    root = math.isqrt(n)
-    return root * root == n
+    return n >= 0 and n == int(n ** 0.5) ** 2
